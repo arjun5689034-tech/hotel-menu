@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<h3>Hotel Menu</h3>
+
+Table No:<br>
+<input id="table"><br><br>
+
+Item:<br>
+<select id="item">
+  <option>Dosa</option>
+  <option>Idli</option>
+  <option>Vada</option>
+</select><br><br>
+
+Quantity:<br>
+<input id="qty" value="1"><br><br>
+
+<button onclick="order()">Place Order</button>
+
+<p id="msg"></p>
+
+<script>
+const FIREBASE_URL = "https://hotelmenu-542c9-default-rtdb.firebaseio.com/orders.json";
+
+function order() {
+  var table = document.getElementById("table").value;
+  var item  = document.getElementById("item").value;
+  var qty   = document.getElementById("qty").value;
+
+  var data = {
+    table: table,
+    item: item,
+    qty: qty
+  };
+
+  fetch(FIREBASE_URL, {
+    method: "POST",
+    body: JSON.stringify(data)
+  });
+
+  document.getElementById("msg").innerHTML = "✅ Order Placed";
+}
+</script>
+</body>
+</html>
